@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="调整模型尺寸，查看三维模型并导出 STL 和 OpenSCAD 源文件。">
+  <title>参数化模型 · 在线配置</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <a href="./" class="brand">参数化模型库 <span>返回目录</span></a>
+  <span class="topbar-side">OpenSCAD · mm</span>
+</header>
+<main class="workbench">
+  <nav class="catalog" aria-label="配件分类">
+    <h2>模型目录</h2>
+    <div id="catalog"></div>
+  </nav>
+  <section class="stage" aria-labelledby="model-title">
+    <header class="model-heading"><p id="category"></p><h1 id="model-title">正在载入模型</h1></header>
+    <div class="viewport" id="viewport">
+      <div class="view-controls" aria-label="预览角度">
+        <button type="button" data-view="iso" aria-pressed="true">等轴测</button>
+        <button type="button" data-view="front" aria-pressed="false">正面</button>
+        <button type="button" data-view="back" aria-pressed="false">背面</button>
+        <button type="button" data-view="top" aria-pressed="false">顶部</button>
+      </div>
+      <img id="photo" alt="默认模型参考图">
+      <canvas id="mesh" tabindex="0" aria-label="三维模型，可拖动旋转，滚轮缩放，也可用方向键和加减键调整视图"></canvas>
+      <div class="axis" aria-hidden="true"><span>Z</span><span>Y</span><span>X</span></div>
+      <div class="spin" id="spinner" hidden></div>
+      <div class="view-footer"><span id="dimensions">等待重算</span><span id="hint">拖动旋转 · 滚轮缩放</span></div>
+    </div>
+  </section>
+  <aside class="properties" aria-labelledby="parameters-title">
+    <div class="properties-header"><h2 id="parameters-title">模型参数</h2><button type="button" id="reset" class="reset">恢复默认</button></div>
+    <form id="editor">
+      <div id="fields"></div>
+      <div class="actions">
+        <button id="build" type="submit" class="primary">更新预览</button>
+        <button id="download" type="button" class="download" disabled>下载 STL</button>
+        <button id="scad" type="button" class="download" disabled>下载 SCAD</button>
+      </div>
+      <p id="status" role="status" aria-live="polite">正在加载模型目录…</p>
+    </form>
+  </aside>
+</main>
+</body>
+</html>

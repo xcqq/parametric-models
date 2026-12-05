@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在线查找、修改和下载参数化打印模型。">
+  <title>参数化模型库</title>
+  <link rel="stylesheet" href="./gallery.css">
+  <script type="module" src="./gallery.js"></script>
+</head>
+<body>
+  <header class="site-header"><a class="wordmark" href="./"><span class="mark" aria-hidden="true">▦</span> 参数化模型库</a><a class="source" href="./configurator.html">打开配置器</a></header>
+  <main>
+    <section class="intro">
+      <h1>参数化模型库</h1>
+      <p>选择模型、调整尺寸，下载可打印的 STL 或可编辑的 OpenSCAD 源文件。</p>
+    </section>
+    <section class="collection" aria-labelledby="collection-title">
+      <div class="section-header">
+        <h2 id="collection-title">模型目录</h2>
+        <label for="search"><span class="visually-hidden">搜索模型</span><input id="search" type="search" placeholder="搜索模型或分类"></label>
+      </div>
+      <nav id="filters" class="filters" aria-label="按分类筛选"></nav>
+      <div class="cards" id="cards"></div>
+      <p id="empty" role="status" hidden></p>
+    </section>
+  </main>
+  <footer>模型在浏览器中生成 · 尺寸单位 mm</footer>
+</body>
+</html>
