@@ -13,6 +13,6 @@ GitHub Pages 的发布源使用 `main` 分支的 `/docs`。默认入口是模型
 3. 在 `docs/catalog.json` 复制一项，设置名称、说明、分类和参数。每个参数的 `key` 应与 SCAD 顶层赋值一致。参数默认值与默认 STL 应对应。
 4. 提交并推送。对于启用了分支发布的 Pages，GitHub 会自动更新站点。
 
-导入公共网站前，应确认模型与截图有再发布授权。仓库中的示例标签牌独立编写。已有 SKADIS 模型的本地部署包另行保存。
+目录中的 SKADIS 条目链接到 Kong 3D 的 MakerWorld 原页。具有再发布授权的模型可按上面的方式添加；第三方原页条目只需填写名称、分类、简介、作者与 `source` 链接。
 
 OpenSCAD WASM 的来源和许可证见 `docs/vendor/`。
