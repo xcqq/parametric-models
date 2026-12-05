@@ -4,7 +4,7 @@
 
 ## 站点目录
 
-GitHub Pages 的发布源使用 `main` 分支的 `/docs`。默认入口是模型目录，配置器可通过 `configurator.html?model=模型ID` 直接打开任一模型。页面使用相对路径，支持在仓库名子路径下运行。
+GitHub Pages 的发布源使用 `main` 分支的 `/docs`。默认入口是模型目录，配置器可通过 `configurator.html?model=模型ID` 直接打开已收录的可配置模型。页面使用相对路径，支持在仓库名子路径下运行。
 
 ## 新增模型
 

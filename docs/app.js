@@ -158,9 +158,12 @@ fetch(new URL("./catalog.json",import.meta.url)).then(response=>{
   if(!response.ok) throw new Error("无法读取模型目录。");
   return response.json();
 }).then(rows=>{
-    const data=rows.filter(entry=>!entry.source);
-    drawCatalog(data);
-    const id=new URL(location.href).searchParams.get("model");
-    if(data.length) choose(data.find(entry=>entry.id===id)||data[0]);
-    else message("模型库目前没有可配置的模型。");})
-  .catch(error=>message(error.message,true));
+  const data=rows.filter(entry=>!entry.source);
+  if(!data.length){
+    location.replace(new URL("./",import.meta.url));
+    return;
+  }
+  drawCatalog(data);
+  const id=new URL(location.href).searchParams.get("model");
+  choose(data.find(entry=>entry.id===id)||data[0]);
+}).catch(error=>message(error.message,true));
